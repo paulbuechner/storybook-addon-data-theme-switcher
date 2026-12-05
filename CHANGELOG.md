@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.3.0
+
+### Minor Changes
+
+- [#466](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/pull/466) [`98ba4d8`](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/commit/98ba4d8c285c8405328aff053bab616211121bc2) Thanks [@paulbuechner](https://github.com/paulbuechner)! - feat: type the `dataTheme` and `dataThemes` globals for CSF Next stories
+
+- [#466](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/pull/466) [`98ba4d8`](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/commit/98ba4d8c285c8405328aff053bab616211121bc2) Thanks [@paulbuechner](https://github.com/paulbuechner)! - feat: support Storybook 11
+
+  - Set the `storybook` peer range to `^10.1.0 || ^11.0.0-0`, which admits Storybook 11 prereleases; the toolbar needs Storybook 10.1+ since 3.1.0
+  - CSF Next (`definePreview`) projects must register the addon in `.storybook/preview.ts`, see README
+
+### Patch Changes
+
+- [#466](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/pull/466) [`98ba4d8`](https://github.com/paulbuechner/storybook-addon-data-theme-switcher/commit/98ba4d8c285c8405328aff053bab616211121bc2) Thanks [@paulbuechner](https://github.com/paulbuechner)! - fix: fall back to the default toolbar icon when the configured icon is unavailable
+
+  - Storybook's manager bundles its own icon set, which can lack icons from newer `@storybook/icons` releases
+
 ## 3.3.0-next.0
 
 ### Minor Changes
