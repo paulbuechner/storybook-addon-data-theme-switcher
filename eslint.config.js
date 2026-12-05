@@ -2,7 +2,8 @@ import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tseslint from "typescript-eslint";
 import onlyWarn from "eslint-plugin-only-warn";
-import pluginImport from "eslint-plugin-import";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import { importX } from "eslint-plugin-import-x";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 import pluginReact from "eslint-plugin-react";
 import pluginStorybook from "eslint-plugin-storybook";
@@ -16,7 +17,7 @@ const config = [
   eslintConfigPrettier,
   ...tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
-  pluginImport.flatConfigs.recommended,
+  importX.flatConfigs.recommended,
 
   // Additional customizations
   {
@@ -26,18 +27,17 @@ const config = [
       "react-hooks": pluginReactHooks,
     },
     settings: {
-      react: { version: "detect" },
+      // Not "detect": eslint-plugin-react 7 crashes on ESLint 10 while detecting.
+      react: { version: "19" },
 
-      "import/resolver": {
-        typescript: true,
-      },
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
     },
     rules: {
       // React hooks rules
       ...pluginReactHooks.configs.recommended.rules,
 
       // Import rules
-      "import/order": [
+      "import-x/order": [
         "warn",
         {
           groups: [

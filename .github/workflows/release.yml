@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org"
@@ -39,7 +39,7 @@ jobs:
           run_install: false
 
       - name: Cache node modules
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: pnpm-deps-${{ hashFiles('pnpm-lock.yaml') }}
@@ -49,11 +49,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Lint
-        run: pnpm lint
-
       - name: Build addon
         run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium --with-deps
@@ -66,15 +66,15 @@ jobs:
 
       - name: Create release Pull Request or publish to NPM
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          publish: pnpm release
-          commit: "ci(changesets): version packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          publish-script: pnpm release
+          commit-message: "ci(changesets): version packages"
 
+      # The changelog script reads main's latest release PR, so on next it
+      # would re-add that entry as a duplicate.
       - name: Update changelog
-        if: steps.changesets.outputs.published == 'true'
+        if: steps.changesets.outputs.published == 'true' && github.ref == 'refs/heads/main'
         run: |
           pnpm changelog:latest
           pnpm changelog:format
