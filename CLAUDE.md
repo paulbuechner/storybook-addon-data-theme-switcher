@@ -10,7 +10,7 @@ Storybook addon that adds a toolbar button to switch the `data-theme` attribute 
 - **Language:** TypeScript 6 (hold: typescript-eslint supports the native compiler only from 7.1)
 - **Bundler:** tsdown
 - **Package manager:** pnpm 12; dependency build scripts need an `allowBuilds` entry in `pnpm-workspace.yaml`
-- **Linting:** ESLint 9 (hold: `eslint-plugin-react` crashes on ESLint 10)
+- **Linting:** ESLint 10 (`eslint-plugin-react` 7 crashes there on `version: "detect"`, so the config pins the React version; `eslint-plugin-import-x` replaces `eslint-plugin-import`, which has no ESLint 10 release)
 - **Testing:** Vitest (portable stories via `@storybook/addon-vitest`) + Playwright (e2e)
 
 ## Architecture
